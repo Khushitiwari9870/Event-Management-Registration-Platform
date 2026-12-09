@@ -50,13 +50,13 @@ enum FieldType {
 }
 
 model User {
-  id           String   @id @default(cuid())
+  id           String                   @id @default(cuid())
   name         String
-  email        String   @unique
+  email        String                   @unique
   passwordHash String
-  role         Role     @default(ORGANIZER)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  role         Role                     @default(ORGANIZER)
+  createdAt    DateTime                 @default(now())
+  updatedAt    DateTime                 @updatedAt
   sessions     Session[]
   memberships  OrganizationMembership[]
 
@@ -64,15 +64,15 @@ model User {
 }
 
 model Organization {
-  id          String   @id @default(cuid())
+  id          String                   @id @default(cuid())
   name        String
-  email       String   @unique
+  email       String                   @unique
   phone       String
   logoUrl     String?
   description String?
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  isActive    Boolean                  @default(true)
+  createdAt   DateTime                 @default(now())
+  updatedAt   DateTime                 @updatedAt
   memberships OrganizationMembership[]
   events      Event[]
 
@@ -105,17 +105,17 @@ model Session {
 }
 
 model Event {
-  id                String             @id @default(cuid())
+  id                String              @id @default(cuid())
   organizationId    String
-  organization      Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organization      Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   name              String
-  slug              String             @unique
+  slug              String              @unique
   description       String
   category          String
   eventDate         DateTime
   startTime         String
   endTime           String
-  isOnline          Boolean            @default(false)
+  isOnline          Boolean             @default(false)
   venue             String?
   location          String?
   meetingLink       String?
@@ -124,15 +124,16 @@ model Event {
   contactPhone      String?
   bannerUrl         String?
   logoUrl           String?
-  status            EventStatus        @default(DRAFT)
-  registrationsOpen Boolean            @default(true)
+  status            EventStatus         @default(DRAFT)
+  registrationsOpen Boolean             @default(true)
   registrationStart DateTime?
   registrationEnd   DateTime?
-  maxCapacity       Int                @default(0)
+  maxCapacity       Int                 @default(0)
+  registrationCount Int                 @default(0)
   landingConfig     Json
   publishedAt       DateTime?
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
   sections          EventSection[]
   formFields        RegistrationField[]
   ticketCategories  TicketCategory[]
@@ -156,16 +157,16 @@ model EventSection {
 }
 
 model RegistrationField {
-  id          String    @id @default(cuid())
+  id          String               @id @default(cuid())
   eventId     String
-  event       Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  event       Event                @relation(fields: [eventId], references: [id], onDelete: Cascade)
   label       String
   type        FieldType
-  required    Boolean   @default(true)
-  options     String[]  @default([])
+  required    Boolean              @default(true)
+  options     String[]             @default([])
   placeholder String?
   position    Int
-  isSystem    Boolean   @default(false)
+  isSystem    Boolean              @default(false)
   answers     RegistrationAnswer[]
 
   @@index([eventId, position])
@@ -177,7 +178,8 @@ model TicketCategory {
   event         Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
   name          String
   description   String?
-  capacity      Int
+  capacity      Int            @default(0)
+  bookedCount   Int            @default(0)
   createdAt     DateTime       @default(now())
   registrations Registration[]
 
@@ -185,17 +187,17 @@ model TicketCategory {
 }
 
 model Registration {
-  id               String             @id @default(cuid())
-  code             String             @unique
+  id               String               @id @default(cuid())
+  code             String               @unique
   eventId          String
-  event            Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  event            Event                @relation(fields: [eventId], references: [id], onDelete: Cascade)
   ticketCategoryId String
-  ticketCategory   TicketCategory     @relation(fields: [ticketCategoryId], references: [id], onDelete: Restrict)
+  ticketCategory   TicketCategory       @relation(fields: [ticketCategoryId], references: [id], onDelete: Restrict)
   name             String
   email            String
   phone            String?
   emailSentAt      DateTime?
-  createdAt        DateTime           @default(now())
+  createdAt        DateTime             @default(now())
   answers          RegistrationAnswer[]
 
   @@unique([eventId, email])
