@@ -6,8 +6,10 @@ import { cn } from "@/lib/utils";
 import { FieldError } from "./form";
 
 type ImageUploadProps = {
-  name: string;
+  name?: string;
   defaultValue?: string | null;
+  value?: string;
+  onChange?: (url: string) => void;
   folder?: "logos" | "banners" | "events";
   label?: string;
   aspect?: "square" | "wide" | "auto";
@@ -18,16 +20,20 @@ type ImageUploadProps = {
 export function ImageUpload({
   name,
   defaultValue,
+  value,
+  onChange,
   folder = "events",
   label,
   aspect = "auto",
   className,
   compact,
 }: ImageUploadProps) {
-  const [url, setUrl] = useState(defaultValue ?? "");
+  const [internalUrl, setInternalUrl] = useState(defaultValue ?? "");
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const url = onChange ? (value ?? "") : internalUrl;
+  const setUrl = onChange ?? setInternalUrl;
 
   async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -59,7 +65,7 @@ export function ImageUpload({
   return (
     <div className={cn("space-y-1.5", className)}>
       {label && <span className="block text-sm font-medium text-foreground">{label}</span>}
-      <input type="hidden" name={name} value={url} />
+      {name && <input type="hidden" name={name} value={url} />}
       <div className={cn("flex gap-3", compact ? "items-center" : "items-stretch")}>
         <div
           className={cn(
