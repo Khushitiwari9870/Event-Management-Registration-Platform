@@ -11,7 +11,7 @@ export async function getOwnedEvent(eventId: string) {
       sections: { orderBy: { position: "asc" } },
       formFields: { orderBy: { position: "asc" } },
       ticketCategories: { orderBy: { createdAt: "asc" } },
-      organization: { select: { name: true } },
+      organization: { select: { name: true, logoUrl: true } },
     },
   });
   if (!event) redirect("/dashboard/events");

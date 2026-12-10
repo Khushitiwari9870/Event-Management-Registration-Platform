@@ -1,11 +1,16 @@
-import { Algorithm, hash, verify } from "@node-rs/argon2";
+import { hash, verify } from "@node-rs/argon2";
+
+const ARGON2ID_ALGORITHM = 2;
+const ARGON2_MEMORY_KIB = 19456;
+const ARGON2_TIME_COST = 2;
+const ARGON2_PARALLELISM = 1;
 
 export async function hashPassword(password: string) {
   return hash(password, {
-    algorithm: Algorithm.Argon2id,
-    memoryCost: 19456,
-    timeCost: 2,
-    parallelism: 1,
+    algorithm: ARGON2ID_ALGORITHM,
+    memoryCost: ARGON2_MEMORY_KIB,
+    timeCost: ARGON2_TIME_COST,
+    parallelism: ARGON2_PARALLELISM,
   });
 }
 

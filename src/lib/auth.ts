@@ -45,7 +45,9 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     where: { token },
     include: {
       user: {
-        include: { memberships: { include: { organization: true }, take: 1 },
+        include: {
+          memberships: { include: { organization: true }, take: 1 },
+        },
       },
     },
   });

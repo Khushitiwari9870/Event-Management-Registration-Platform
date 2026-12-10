@@ -1,11 +1,10 @@
 import { z } from "zod";
-import type { FieldType } from "@prisma/client";
 import { phonePattern } from "./validation";
 
 type FieldSpec = {
   id: string;
   label: string;
-  type: FieldType;
+  type: string;
   required: boolean;
   options: string[];
 };
@@ -55,10 +54,13 @@ export function buildFieldSchema(field: FieldSpec): z.ZodTypeAny {
 
   if (field.required) {
     if (field.type === "CHECKBOX") {
-      return schema.refine((values: string[]) => values.length > 0, "Select at least one option");
+      return schema.refine(
+        (values) => Array.isArray(values) && values.length > 0,
+        "Select at least one option"
+      );
     }
     return schema.refine(
-      (value: string) => typeof value === "string" && value.trim().length > 0,
+      (value) => typeof value === "string" && value.trim().length > 0,
       "This field is required"
     );
   }
