@@ -6,14 +6,18 @@ import { getOwnedEvent } from "@/lib/event-access";
 import { formFieldSchema, FIELD_TYPES_WITH_OPTIONS } from "@/lib/validation";
 import type { ActionState } from "@/lib/action-state";
 
+function parseOptions(formData: FormData) {
+  return String(formData.get("optionsText") ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+}
+
 export async function addFieldAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const eventId = String(formData.get("eventId") ?? "");
   const event = await getOwnedEvent(eventId);
 
-  const options = formData
-    .getAll("options")
-    .map((value) => String(value).trim())
-    .filter((value) => value.length > 0);
+  const options = parseOptions(formData);
 
   const parsed = formFieldSchema.safeParse({
     label: formData.get("label"),
@@ -63,10 +67,7 @@ export async function updateFieldAction(_prev: ActionState, formData: FormData):
     return { error: "Field not found." };
   }
 
-  const options = formData
-    .getAll("options")
-    .map((value) => String(value).trim())
-    .filter((value) => value.length > 0);
+  const options = parseOptions(formData);
 
   const parsed = formFieldSchema.safeParse({
     label: formData.get("label"),
