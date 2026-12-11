@@ -64,7 +64,7 @@ export function EventActions({
           <EyeOff className="h-4 w-4" />
           Unpublish
         </Button>
-      ) : status !== "CANCELLED" ? (
+      ) : (
         <Button
           variant="secondary"
           size="sm"
@@ -74,7 +74,7 @@ export function EventActions({
           <Globe className="h-4 w-4" />
           Publish
         </Button>
-      ) : null}
+      )}
 
       {status !== "CANCELLED" && status !== "DRAFT" && (
         <Button
