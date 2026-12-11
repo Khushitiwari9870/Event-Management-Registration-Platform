@@ -114,6 +114,19 @@ export async function updateEventAction(_prev: ActionState, formData: FormData):
     },
   });
 
+  // Keep the About section in sync when the description changes, unless the
+  // organizer already customized the About text in the landing builder.
+  if (data.description !== event.description) {
+    const about = event.sections.find((section) => section.type === "ABOUT");
+    const aboutContent = (about?.content ?? {}) as { text?: unknown };
+    if (about && String(aboutContent.text ?? "") === event.description) {
+      await prisma.eventSection.update({
+        where: { id: about.id },
+        data: { content: { ...aboutContent, text: data.description } },
+      });
+    }
+  }
+
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/events");
   revalidatePath(`/dashboard/events/${event.id}`);

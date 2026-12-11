@@ -14,19 +14,26 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!event) return { title: "Event not found" };
   return {
     title: event.name,
-    description: event.description.slice(0, 150),
+    description: truncateDescription(event.description),
   };
+}
+
+function truncateDescription(description: string, limit = 300): string {
+  if (description.length <= limit) return description;
+  const slice = description.slice(0, limit);
+  const lastSpace = slice.lastIndexOf(" ");
+  return `${slice.slice(0, lastSpace > 0 ? lastSpace : limit).trimEnd()}…`;
 }
 
 export default async function PublicEventPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const event = await getPublicEvent(slug);
 
-  if (!event || event.status === "DRAFT" || event.status === "UNPUBLISHED") {
+  if (!event || event.status === "DRAFT") {
     notFound();
   }
 
-  if (event.status === "CANCELLED") {
+  if (event.status === "UNPUBLISHED" || event.status === "CANCELLED") {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-6 text-center">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-200">
