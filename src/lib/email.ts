@@ -2,7 +2,7 @@ import { Resend } from "resend";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
-const FROM_ADDRESS = "Eventra <onboarding@resend.dev>";
+const FROM_ADDRESS = process.env.RESEND_FROM ?? "Eventra <onboarding@resend.dev>";
 
 type RegistrationEmailInput = {
   to: string;
