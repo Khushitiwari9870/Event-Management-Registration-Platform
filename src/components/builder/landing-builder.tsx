@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState, useTransition } from "react";
+import { useActionState, useEffect, useState, useTransition } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -433,6 +433,10 @@ function SectionEditorDialog({
 }) {
   const [state, formAction] = useActionState<ActionState, FormData>(updateSectionAction, {});
   const [content, setContent] = useState<Record<string, unknown>>(section?.content ?? {});
+
+  useEffect(() => {
+    if (state.success) onClose();
+  }, [state.success, onClose]);
 
   if (!section) return null;
 
