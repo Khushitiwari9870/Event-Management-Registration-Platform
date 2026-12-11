@@ -25,7 +25,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   });
 
   const customFields = event.formFields.filter(
-    (field) => !(field.isSystem && (field.type === "TEXT" || field.type === "EMAIL"))
+    (field) =>
+      !(field.isSystem && (field.type === "TEXT" || field.type === "EMAIL")) &&
+      field.type !== "PHONE"
   );
 
   const headers = [
