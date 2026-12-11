@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import { createSession, destroySession } from "@/lib/auth";
 import { signupSchema, loginSchema, formValues, firstIssue } from "@/lib/validation";
+import { uploadImage } from "@/lib/cloudinary";
 
 export type AuthState = { error?: string };
 
@@ -27,6 +28,16 @@ export async function signupAction(_prev: AuthState, formData: FormData): Promis
 
   const passwordHash = await hashPassword(data.password);
 
+  const logoFile = formData.get("logoFile");
+  let logoUrl: string | undefined;
+  if (logoFile instanceof File && logoFile.size > 0) {
+    try {
+      logoUrl = await uploadImage(logoFile, "eventra/logos");
+    } catch (error) {
+      return { error: error instanceof Error ? error.message : "Logo upload failed, please try again" };
+    }
+  }
+
   let userId = "";
   try {
     userId = await prisma.$transaction(async (tx) => {
@@ -35,7 +46,7 @@ export async function signupAction(_prev: AuthState, formData: FormData): Promis
           name: data.organizationName,
           email,
           phone: data.phone,
-          logoUrl: data.logoUrl ?? null,
+          logoUrl: logoUrl ?? data.logoUrl ?? null,
           description: data.description ?? null,
         },
       });

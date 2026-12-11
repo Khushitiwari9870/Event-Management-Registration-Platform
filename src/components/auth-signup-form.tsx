@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { FormAlert, FormField } from "@/components/ui/form";
-import { ImageUpload } from "@/components/ui/image-upload";
+import { LogoPicker } from "@/components/logo-picker";
 
 export function SignupForm() {
   const [state, formAction] = useActionState<AuthState, FormData>(signupAction, {});
@@ -65,7 +65,7 @@ export function SignupForm() {
             rows={3}
           />
         </FormField>
-        <ImageUpload name="logoUrl" folder="logos" label="Organization logo" aspect="square" />
+        <LogoPicker />
         <Button type="submit" className="w-full" size="lg">
           Create account
         </Button>
