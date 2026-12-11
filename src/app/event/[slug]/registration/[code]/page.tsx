@@ -97,7 +97,6 @@ export default async function ConfirmationPage({
             </div>
             <div className="flex flex-col items-center justify-center gap-3">
               <div className="rounded-xl border border-slate-200 bg-white p-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={qrDataUrl} alt="Ticket QR code" className="h-40 w-40" />
               </div>
               <p className="max-w-40 text-center text-xs text-slate-400">

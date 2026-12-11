@@ -74,7 +74,6 @@ export function ImageUpload({
           )}
         >
           {url ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={url} alt="Uploaded image preview" className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center">

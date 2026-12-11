@@ -137,7 +137,6 @@ function ClassicHero({
       <div className="relative mx-auto flex max-w-5xl flex-col items-center px-5 py-20 text-center sm:px-8 sm:py-28">
         <div className="flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
           {organization.logoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={organization.logoUrl} alt={organization.name} className="h-4 w-4 rounded-full object-cover" />
           ) : null}
           {organization.name}
@@ -214,7 +213,6 @@ function SplitHero({
         <div className="flex flex-col justify-center">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
             {organization.logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img src={organization.logoUrl} alt={organization.name} className="h-5 w-5 rounded-full object-cover" />
             ) : null}
             {organization.name}
@@ -256,7 +254,6 @@ function SplitHero({
         <div className="flex items-center">
           <div className="w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
             {event.bannerUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img src={event.bannerUrl} alt={event.name} className="aspect-[4/3] w-full object-cover" />
             ) : (
               <div
@@ -322,7 +319,6 @@ function SectionBody({ type, content, config }: { type: string; content: unknown
       <div className="max-w-3xl">
         <p className="whitespace-pre-line text-base leading-relaxed text-slate-600">{String(data.text ?? "")}</p>
         {data.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img src={String(data.imageUrl)} alt="Event" className="mt-6 w-full rounded-2xl object-cover" />
         ) : null}
       </div>
@@ -334,7 +330,6 @@ function SectionBody({ type, content, config }: { type: string; content: unknown
       <div className="grid gap-6 sm:grid-cols-2">
         <p className="whitespace-pre-line text-base leading-relaxed text-slate-600">{String(data.text ?? "")}</p>
         {data.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img src={String(data.imageUrl)} alt="Section" className="h-full w-full rounded-2xl object-cover" />
         ) : null}
       </div>
@@ -371,7 +366,6 @@ function SectionBody({ type, content, config }: { type: string; content: unknown
         {items.map((item, index) => (
           <div key={index} className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-center shadow-sm transition-shadow hover:shadow-md">
             {item.imageUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img src={item.imageUrl} alt={item.name} className="aspect-square w-full object-cover" />
             ) : (
               <div
@@ -410,7 +404,6 @@ function SectionBody({ type, content, config }: { type: string; content: unknown
                     className="flex h-20 w-44 items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4"
                   >
                     {sponsor.logoUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
                       <img src={sponsor.logoUrl} alt={sponsor.name} className="max-h-10 object-contain" />
                     ) : (
                       <span className="text-sm font-semibold text-slate-600">{sponsor.name}</span>
@@ -520,7 +513,6 @@ function SectionBody({ type, content, config }: { type: string; content: unknown
         {images.map((image, index) => (
           <figure key={index} className="overflow-hidden rounded-2xl border border-slate-200">
             {image.url ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img src={image.url} alt={image.caption || "Event image"} className="aspect-[4/3] w-full object-cover transition-transform hover:scale-105" />
             ) : (
               <div className="flex aspect-[4/3] w-full items-center justify-center bg-slate-100">
