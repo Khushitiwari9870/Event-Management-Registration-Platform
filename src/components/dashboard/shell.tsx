@@ -3,12 +3,36 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import type { LucideIcon } from "lucide-react";
-import { LogOut, Menu, UserRound, X } from "lucide-react";
+import {
+  Building2,
+  CalendarPlus,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  ShieldAlert,
+  Ticket,
+  UserRound,
+  X,
+} from "lucide-react";
 import { Logo } from "@/components/brand";
 import { cn, initials } from "@/lib/utils";
 
-export type NavItem = { href: string; label: string; icon: LucideIcon; exact?: boolean };
+export type NavItem = { href: string; label: string; icon: LucideIconType; exact?: boolean };
+
+type LucideIconType = React.ComponentType<{ className?: string }>;
+
+const ORG_NAV: NavItem[] = [
+  { href: "/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
+  { href: "/dashboard/events", label: "Events", icon: Ticket },
+  { href: "/dashboard/events/new", label: "Create Event", icon: CalendarPlus, exact: true },
+  { href: "/dashboard/profile", label: "Organization Profile", icon: UserRound, exact: true },
+];
+
+const ADMIN_NAV: NavItem[] = [
+  { href: "/admin", label: "Platform Overview", icon: LayoutDashboard, exact: true },
+  { href: "/admin/organizations", label: "Organizations", icon: Building2, exact: true },
+  { href: "/admin/events", label: "All Events", icon: ShieldAlert, exact: true },
+];
 
 type ShellUser = {
   name: string;
@@ -19,19 +43,20 @@ type ShellUser = {
 
 export function DashboardShell({
   user,
-  navItems,
+  variant = "organization",
   headerNote,
   logoutAction,
   children,
 }: {
   user: ShellUser;
-  navItems: NavItem[];
+  variant?: "organization" | "admin";
   headerNote: string;
   logoutAction: () => Promise<void>;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navItems = variant === "admin" ? ADMIN_NAV : ORG_NAV;
 
   const isActive = (item: NavItem) =>
     item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -62,7 +87,6 @@ export function DashboardShell({
       <div className="border-t border-white/10 p-3">
         <div className="flex items-center gap-3 rounded-lg px-2 py-2">
           {user.logoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={user.logoUrl} alt={user.primaryName} className="h-9 w-9 rounded-lg object-cover" />
           ) : (
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/20 text-sm font-semibold text-indigo-300">

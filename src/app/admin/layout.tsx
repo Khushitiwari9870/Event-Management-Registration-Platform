@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ShieldAlert, Building2, LayoutDashboard } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { logoutAction } from "@/actions/auth";
 import { DashboardShell } from "@/components/dashboard/shell";
@@ -11,6 +10,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const user = await requireAdmin();
   return (
     <DashboardShell
+      variant="admin"
       user={{
         name: user.name,
         email: user.email,
@@ -19,11 +19,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       }}
       headerNote={`Admin session, ${user.email}`}
       logoutAction={logoutAction}
-      navItems={[
-        { href: "/admin", label: "Platform Overview", icon: LayoutDashboard, exact: true },
-        { href: "/admin/organizations", label: "Organizations", icon: Building2, exact: true },
-        { href: "/admin/events", label: "All Events", icon: ShieldAlert, exact: true },
-      ]}
     >
       {children}
     </DashboardShell>
