@@ -52,7 +52,8 @@ export function PublicRegistrationForm({
     defaultValues: Object.fromEntries(fields.map((field) => [field.id, field.type === "CHECKBOX" ? [] : ""])),
   });
 
-  const [ticketId, setTicketId] = useState(tickets.find((ticket) => ticket.seats > 0)?.id ?? "");
+  const ticketsWithSeats = tickets.filter((ticket) => ticket.seats > 0);
+  const [ticketId, setTicketId] = useState(ticketsWithSeats.length === 1 ? ticketsWithSeats[0].id : "");
   const [ticketError, setTicketError] = useState("");
   const [serverError, setServerError] = useState("");
   const [pending, startTransition] = useTransition();

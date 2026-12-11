@@ -65,7 +65,14 @@ export function buildFieldSchema(field: FieldSpec): z.ZodTypeAny {
     );
   }
 
-  return schema;
+  if (field.type === "CHECKBOX") {
+    return schema;
+  }
+
+  return z.preprocess(
+    (value) => (value === "" || value === null || value === undefined ? undefined : value),
+    schema.optional()
+  );
 }
 
 export function buildFormSchema(fields: FieldSpec[]) {
